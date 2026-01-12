@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicinska verktyg</title>
+
+<style>
+:root{
+  --primary:#003366;
+  --secondary:#2563eb;
+  --bg:#f2f7fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(0,0,0,.1);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1f2937}
+header{
+  background:var(--primary);
+  color:#fff;
+  padding:1rem;
+  text-align:center;
+}
+header button{
+  background:transparent;
+  border:1px solid rgba(255,255,255,.5);
+  color:#fff;
+  padding:.4rem .8rem;
+  border-radius:8px;
+  cursor:pointer;
+}
+main{max-width:1100px;margin:auto;padding:1rem}
+.view{display:none}
+.view.active{display:block}
+
+.app-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.2rem;
+}
+.app-card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:1.5rem;
+  text-align:center;
+  cursor:pointer;
+}
+.app-card:hover{transform:translateY(-4px)}
+.app-icon{font-size:3rem}
+.card{
+  background:#fff;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:1.2rem;
+  margin-bottom:1rem;
+}
+input{
+  width:100%;
+  padding:.6rem;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+button.primary{
+  background:var(--secondary);
+  color:#fff;
+  border:none;
+  padding:.6rem 1rem;
+  border-radius:8px;
+  cursor:pointer;
+}
+.result{margin-top:1rem}
+.good{color:#065f46}
+.warn{color:#92400e}
+.bad{color:#991b1b}
+.small{font-size:.85rem;opacity:.8}
+</style>
+</head>
+
+<body>
+
+<header>
+  <button onclick="goHome()">⬅ Start</button>
+  <h1>Medicinska verktyg</h1>
+  <p>Snabba kliniska beräkningar</p>
+</header>
+
+<main>
+
+<!-- ================= START ================= -->
+<section id="home" class="view active">
+  <div class="app-grid">
+    <div class="app-card" onclick="openView('acidbase')">
+      <div class="app-icon">🧪</div>
+      <h3>Syra–bas (Ace-of-Base)</h3>
+      <p class="small">Stewart-analys, klinisk tolkning</p>
+    </div>
+    <div class="app-card" onclick="openView('ork')">
+      <div class="app-icon">💉</div>
+      <h3>Barn-ORK doser</h3>
+      <p class="small">Viktbaserade anestesidoser</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACE OF BASE ================= -->
+<section id="acidbase" class="view">
+
+<div class="card">
+<h2>Ace-of-Base – Syra-bas-analys</h2>
+
+<div class="app-grid">
+  <div><label>Na</label><input id="na"></div>
+  <div><label>K</label><input id="k"></div>
+  <div><label>Cl</label><input id="cl"></div>
+  <div><label>HCO₃</label><input id="bic"></div>
+  <div><label>Laktat</label><input id="lac"></div>
+  <div><label>Albumin (valfritt)</label><input id="alb"></div>
+  <div><label>BE</label><input id="be"></div>
+</div>
+
+<button class="primary" onclick="calcAB()">Beräkna</button>
+
+<div id="abResult" class="result"></div>
+</div>
+
+</section>
+
+<!-- ================= ORK ================= -->
+<section id="ork" class="view">
+  <!-- Hela ORK-koden fungerar oförändrat -->
+  <!-- (din kod är redan korrekt och kan ligga här exakt som tidigare) -->
+<!DOCTYPE html><html lang="sv"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doser för Barnanestesi</title>
+  <meta name="description" content="Calculate dosages for pediatric anesthesia based on weight.">
+  <style>
+    :root {
+      --primary:#2563eb;
+      --secondary:#1e40af;
+      --radius:12px;
+      --shadow:0 10px 30px rgba(0,0,0,0.08);
+      --bg:#f2f7fc;
+      --card:#ffffff;
+      --radius-sm:6px;
+      --transition:.25s cubic-bezier(.4,.2,.2,1);
+      --max-width:950px;
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    }
+    *{box-sizing:border-box;}
+    body {
+      margin:0;
+      padding:0;
+      background: var(--bg);
+      color:#1f2d3a;
+      line-height:1.45;
+      min-height:100vh;
+      padding:1rem;
+    }
+    main {
+      max-width: var(--max-width);
+      margin:0 auto 2rem;
+      padding:1.5rem 1rem 2rem;
+    }
+    h1 {
+      font-size:1.9rem;
+      text-align:center;
+      margin:0 0 0.5rem;
+      color: var(--primary);
+    }
+    .sub {
+      text-align:center;
+      font-size:.95rem;
+      margin-bottom:1rem;
+      color:#555;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding:1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom:1.5rem;
+      position: relative;
+    }
+    .flex {
+      display:flex;
+      gap:1rem;
+    }
+    .stack {display:flex; flex-direction:column; gap:1rem;}
+    label {
+      font-weight:600;
+      display:block;
+      margin-bottom:4px;
+    }
+    input[type=number] {
+      width:100%;
+      padding: .75rem 1rem;
+      border:1px solid #cbd5e1;
+      border-radius:8px;
+      font-size:1rem;
+      outline-offset:2px;
+      transition: border var(--transition);
+    }
+    input[type=number]:focus {border-color: var(--primary);}
+    .small {font-size:.85rem; color:#555;}
+    .badge {
+      background: var(--primary);
+      color:#fff;
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:.65rem;
+      display:inline-block;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+    .section-header {
+      margin-top:0;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .doser {
+      background: #eef7fe;
+      border-radius:8px;
+      padding:12px 15px;
+      margin-bottom:16px;
+      position:relative;
+    }
+    h2 {
+      margin:0 0 6px;
+      font-size:1.4rem;
+      color: var(--secondary);
+    }
+    h3 {
+      margin:1rem 0 .5rem;
+      font-size:1.1rem;
+      color:#374151;
+    }
+    table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:.9rem;
+      margin-top:6px;
+    }
+    th, td {
+      padding:10px 8px;
+      text-align:left;
+      border-bottom:1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    th {
+      background:#dbeafe;
+      font-weight:600;
+    }
+    .result {font-weight:600; color:#dc2626;}
+    .inline-note {
+      font-size:.75rem;
+      color:#555;
+      font-style:italic;
+      margin-top:4px;
+    }
+    .error {
+      background:#fee2e2;
+      border:1px solid #fca5a5;
+      padding:10px;
+      border-radius:6px;
+      margin-top:6px;
+      color:#9f1d1d;
+      display:none;
+    }
+    .actions {
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:8px;
+      align-items:center;
+    }
+    button {
+      cursor:pointer;
+      border:none;
+      padding:.65rem 1rem;
+      border-radius:8px;
+      font-weight:600;
+      font-size:.9rem;
+      transition: var(--transition);
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+    }
+    .btn-primary {background: var(--primary); color:#fff;}
+    .btn-outline {
+      background:transparent;
+      border:2px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-small {padding:.4rem .75rem; font-size:.75rem;}
+    .copied {
+      position:absolute;
+      top:10px;
+      right:10px;
+      background:#22c55e;
+      color:#fff;
+      padding:6px 10px;
+      border-radius:6px;
+      font-size:.75rem;
+      display:none;
+    }
+    @media (max-width: 900px){
+      .flex {flex-direction:column;}
+      h1 {font-size:1.7rem;}
+    }
+    .ad-banner {
+      position: fixed;
+      bottom:0;
+      left:0;
+      right:0;
+      background: linear-gradient(141deg, #dc89e8 0%, #9040cc 100%);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:55px;
+      z-index:999;
+      font-size:.85rem;
+    }
+    .ad-banner a {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      color:#fff;
+    }
+    .ad-banner img {
+      height:32px;
+      width:auto;
+      display:inline-block;
+    }
+    .sr-only {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+    .notice-noscript {
+      background:#fff8c4;
+      border:1px solid #ffe58f;
+      padding:10px 12px;
+      border-radius:6px;
+      margin-bottom:12px;
+    }
+  </style>
+<script defer="" data-domain="ork.tiiny.site" src="https://analytics.tiiny.site/js/plausible.js"></script><script type="text/javascript" src="https://tiiny.host/ad-script.js"></script></head>
+<body>
+  <main>
+    <h1>Doser för Barnanestesi</h1>
+    <p class="sub">Beräkna doser baserat på vikt. Alla resultat uppdateras automatiskt.</p>
+
+    <noscript>
+      <div class="notice-noscript">
+        JavaScript krävs för att doserna ska uppdateras. Vänligen aktivera JavaScript i din webbläsare.
+      </div>
+    </noscript>
+
+    <div class="card" aria-label="Viktinput och kontroller">
+      <div class="section-header">
+        <div>
+          <label for="weight">Ange vikt (kg):</label>
+          <input type="number" id="weight" min="0.1" step="0.1" placeholder="Exempel: 12.5" aria-describedby="weight-desc" aria-label="Vikt i kilogram">
+          <div id="weight-desc" class="small">Skriv in barnets vikt i kilogram. Sparas automatiskt.</div>
+        </div>
+        <div class="actions" aria-label="Åtgärdsknappar">
+          <button type="button" class="btn-primary" id="reset-btn">Rensa</button>
+          <button type="button" class="btn-outline" id="copy-btn">Kopiera doser</button>
+        </div>
+      </div>
+      <div id="weight-error" class="error" role="alert">Ange en giltig vikt större än 0.</div>
+      <div class="small">Senast använda vikt: <span id="last-weight">Ingen</span> kg</div>
+    </div>
+
+    <div class="card" aria-label="Induktion">
+      <div class="section-header">
+        <div>
+          <h2>Induktion</h2>
+        </div>
+        <div aria-live="polite" id="propofol-display" class="badge">Dosintervall: –</div>
+      </div>
+      <div class="doser">
+        <p><strong>Propofol 5 mg/ml:</strong> 3–6 mg/kg → <span id="propofol-range" class="result">–</span></p>
+        <p class="small">Infusion Propofol 10 mg/ml: 1 ml/kg</p>
+        <p class="small">Remifentanil infusion: start 0,05 μg/kg/min, höjs till 0,2 μg/kg/min inför op-start.</p>
+        <p class="small">Remifentanil bolus intubation: 2 μg/kg (kan delas i 2 doser).</p>
+        <p class="small">Remifentanil bolus LMA: 1 μg/kg vid LMA.</p>
+        <p class="small">Över 20 kg – Remifentanil 50 μg/ml; Under 20 kg – Remifentanil 25 μg/ml.</p>
+      </div>
+    </div>
+
+    <div class="card" aria-label="Övriga läkemedel">
+      <div class="section-header">
+        <h2>Övriga läkemedel</h2>
+      </div>
+
+      <!-- Muskelrelaxantia -->
+      <div>
+        <h3>Muskelrelaxantia</h3>
+        <div class="doser">
+          <table aria-label="Muskelrelaxantia doser">
+            <thead>
+              <tr>
+                <th>Läkemedel</th>
+                <th>Uträkning</th>
+                <th>Resultat</th>
+              </tr>
+            </thead>
+            <tbody id="medications-muscle">
+              <!-- Fylls av JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Antiemetika -->
+      <div>
+        <h3>Antiemetika</h3>
+        <div class="doser">
+          <table aria-label="Antiemetika doser">
+            <thead>
+              <tr>
+                <th>Läkemedel</th>
+                <th>Uträkning</th>
+                <th>Resultat</th>
+              </tr>
+            </thead>
+            <tbody id="medications-antiemetics">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Analgetika -->
+      <div>
+        <h3>Analgetika</h3>
+        <div class="doser">
+          <table aria-label="Analgetika doser">
+            <thead>
+              <tr>
+                <th>Läkemedel</th>
+                <th>Uträkning</th>
+                <th>Resultat</th>
+              </tr>
+            </thead>
+            <tbody id="medications-analgesics">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Laryngospasm -->
+      <div>
+        <h3>Laryngospasm</h3>
+        <div class="doser">
+          <table aria-label="Laryngospasm doser">
+            <thead>
+              <tr>
+                <th>Läkemedel</th>
+                <th>Uträkning</th>
+                <th>Resultat</th>
+              </tr>
+            </thead>
+            <tbody id="medications-laryngospasm">
+            </tbody>
+          </table>
+          <div class="inline-note">&gt;11 år: 0,6–1,2 ml (oavsett vikt)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="copied" id="copied-notice">Kopierat!</div>
+  </main>
+
+  <!-- Förenklad annons/banner -->
+  <div class="ad-banner" aria-label="Annons från tiiny.host">
+    <a href="https://tiiny.host?ref=free-site" aria-label="Gå till tiiny.host">
+      <img src="https://tiiny.host/assets/img/ad.png" alt="tiiny.host logotyp">
+      <div>Hosta enkelt med tiiny.host – gratis referens</div>
+    </a>
+  </div>
+
+  <script>
+    // Debounce helper
+    function debounce(fn, delay){
+      let t;
+      return (...args) => {
+        clearTimeout(t);
+        t = setTimeout(()=> fn(...args), delay);
+      };
+    }
+
+    // Hämta element
+    const weightInput = document.getElementById('weight');
+    const propRangeEl = document.getElementById('propofol-range');
+    const propBadge = document.getElementById('propofol-display');
+    const weightError = document.getElementById('weight-error');
+    const lastWeightSpan = document.getElementById('last-weight');
+    const resetBtn = document.getElementById('reset-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const copiedNotice = document.getElementById('copied-notice');
+
+    // Lagra och visa senast vikt
+    function loadLastWeight(){
+      const saved = localStorage.getItem('lastWeight');
+      if(saved){
+        lastWeightSpan.textContent = saved;
+      }
+    }
+    loadLastWeight();
+
+    function saveWeight(w){
+      localStorage.setItem('lastWeight', w);
+      lastWeightSpan.textContent = w;
+    }
+
+    // Mediciner definition
+    const medications = {
+      muscleRelaxants: [
+        { name: "Rocuronium 10 mg/ml", doseMin: 0.6, doseMax: 1.2, unit: "mg", concentration: 10, conversion: "ml" },
+        { name: "Robinul-Neostigmin 0,5+2,5 mg/ml", doseMl: 0.02, unit: "ml" }
+      ],
+      antiemetics: [
+        { name: "Betapred 4 mg/ml", dose: 0.15, unit: "mg", concentration: 4, conversion: "ml", max: 8 },
+        { name: "Ondansetron 2 mg/ml", dose: 0.1, unit: "mg", concentration: 2, conversion: "ml", max: 4 }
+      ],
+      analgesics: [
+        { name: "Dynastat 10 mg/ml (Barn >12 mån)", dose: 0.5, unit: "mg", concentration: 10, conversion: "ml" },
+        { name: "Paracetamol 10 mg/ml", dose: 15, unit: "mg", concentration: 10, conversion: "ml", max: 1000 },
+        { name: "Klonidin 15 μg/ml", doseMin: 1, doseMax: 2, unit: "μg", concentration: 15, conversion: "ml" },
+        { name: "Fentanyl 50 μg/ml", doseMin: 1, doseMax: 2, unit: "μg", concentration: 50, conversion: "ml" }
+      ],
+      laryngospasm: [
+        { name: "Atropin 0,5 mg/ml", dose: 0.02, unit: "mg", concentration: 0.5, conversion: "ml", max: 0.6 },
+        { name: "Celocurin 50 mg/ml", dose: 0.5, unit: "mg", concentration: 50, conversion: "ml" }
+      ]
+    };
+
+    function formatRange(min, max, unit){
+      return `${min}-${max} ${unit}`;
+    }
+
+    function updateTable(meds, tableBodyId, weight){
+      const tbody = document.getElementById(tableBodyId);
+      tbody.innerHTML = '';
+
+      meds.forEach(med => {
+        let rowHtml = `<tr><td>${med.name}</td>`;
+        if (med.doseMl !== undefined) {
+          const volume = (med.doseMl * weight).toFixed(2);
+          rowHtml += `<td>${med.doseMl} ml/kg × ${weight} kg</td>`;
+          rowHtml += `<td class="result">${volume} ml</td>`;
+        } else if (med.doseMin !== undefined && med.doseMax !== undefined) {
+          const doseMinValue = (med.doseMin * weight).toFixed(1);
+          const doseMaxValue = (med.doseMax * weight).toFixed(1);
+          const conversionMinValue = (doseMinValue / med.concentration).toFixed(1);
+          const conversionMaxValue = (doseMaxValue / med.concentration).toFixed(1);
+          rowHtml += `<td>${med.doseMin}-${med.doseMax} ${med.unit}/kg × ${weight} kg</td>`;
+          rowHtml += `<td class="result">${doseMinValue}-${doseMaxValue} ${med.unit} (${conversionMinValue}-${conversionMaxValue} ${med.conversion})</td>`;
+        } else {
+          let doseValue = med.dose * weight;
+          if (med.max && doseValue > med.max) doseValue = med.max;
+          doseValue = doseValue.toFixed(1);
+          const conversionValue = (doseValue / med.concentration).toFixed(1);
+          rowHtml += `<td>${med.dose} ${med.unit}/kg × ${weight} kg</td>`;
+          rowHtml += `<td class="result">${doseValue} ${med.unit} (${conversionValue} ${med.conversion})</td>`;
+        }
+        rowHtml += `</tr>`;
+        tbody.insertAdjacentHTML('beforeend', rowHtml);
+      });
+    }
+
+    function calculateDoses(){
+      weightError.style.display = 'none';
+      const weight = parseFloat(weightInput.value);
+      if (isNaN(weight) || weight <= 0){
+        weightError.style.display = 'block';
+        propRangeEl.textContent = '–';
+        propBadge.textContent = 'Dosintervall: –';
+        ['medications-muscle','medications-antiemetics','medications-analgesics','medications-laryngospasm'].forEach(id => {
+          document.getElementById(id).innerHTML = '';
+        });
+        return;
+      }
+
+      saveWeight(weight.toFixed(1));
+
+      // Propofol
+      const propMin = (3 * weight).toFixed(1);
+      const propMax = (6 * weight).toFixed(1);
+      propRangeEl.textContent = `Dosintervall: ${propMin} mg - ${propMax} mg`;
+      propBadge.textContent = `Dosintervall: ${propMin}–${propMax} mg`;
+
+      // Uppdatera tabeller
+      updateTable(medications.muscleRelaxants, 'medications-muscle', weight);
+      updateTable(medications.antiemetics, 'medications-antiemetics', weight);
+      updateTable(medications.analgesics, 'medications-analgesics', weight);
+      updateTable(medications.laryngospasm, 'medications-laryngospasm', weight);
+    }
+
+    const debouncedCalc = debounce(calculateDoses, 250);
+    weightInput.addEventListener('input', debouncedCalc);
+
+    // Reset
+    resetBtn.addEventListener('click', () => {
+      weightInput.value = '';
+      calculateDoses();
+      lastWeightSpan.textContent = 'Ingen';
+      localStorage.removeItem('lastWeight');
+    });
+
+    // Kopiera doser som text
+    copyBtn.addEventListener('click', () => {
+      const lines = [];
+      const w = weightInput.value || '–';
+      lines.push(`Vikt: ${w} kg`);
+      lines.push(`Propofol: ${propRangeEl.textContent.replace('Dosintervall: ', '')}`);
+      const sections = [
+        { title: 'Muskelrelaxantia', id: 'medications-muscle' },
+        { title: 'Antiemetika', id: 'medications-antiemetics' },
+        { title: 'Analgetika', id: 'medications-analgesics' },
+        { title: 'Laryngospasm', id: 'medications-laryngospasm' }
+      ];
+      sections.forEach(sec => {
+        const tb = document.getElementById(sec.id);
+        if (!tb) return;
+        lines.push('');
+        lines.push(sec.title + ':');
+        Array.from(tb.querySelectorAll('tr')).forEach(tr => {
+          const cols = tr.querySelectorAll('td');
+          if (cols.length >= 3) {
+            const med = cols[0].textContent.trim();
+            const calc = cols[1].textContent.trim();
+            const res = cols[2].textContent.trim();
+            lines.push(`- ${med}: ${calc} → ${res}`);
+          }
+        });
+      });
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        copiedNotice.style.display = 'block';
+        setTimeout(() => { copiedNotice.style.display = 'none'; }, 1200);
+      });
+    });
+
+    // Initial load med sparad vikt
+    (function initFromStorage(){
+      const saved = localStorage.getItem('lastWeight');
+      if (saved){
+        weightInput.value = saved;
+        calculateDoses();
+      }
+    })();
+  </script>
+
+
+</body></html>
+</section>
+
+</main>
+
+<script>
+function openView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goHome(){openView('home');}
+
+function num(id){
+  const v=document.getElementById(id).value.replace(',','.');
+  return v===''?null:Number(v);
+}
+
+function calcAB(){
+  const na=num('na'),k=num('k'),cl=num('cl'),
+        bic=num('bic'),lac=num('lac'),alb=num('alb'),be=num('be');
+
+  if([na,k,cl,bic,lac,be].some(v=>v===null||isNaN(v))){
+    alert("Fyll i alla värden utom albumin");
+    return;
+  }
+
+  const SID=Math.round((na+k)-cl);
+  const albEq=alb?Math.round(alb/4):null;
+  const SIG=Math.round(SID-(bic+(albEq??0)+lac));
+
+  let html=`<h3>Resultat</h3>
+  <p><b>SID:</b> ${SID}</p>
+  <p><b>SIG:</b> ${SIG}</p>`;
+
+  html+=`<hr><h4>Klinisk tolkning</h4><ul>`;
+
+  html+= SID<38
+    ?`<li class="bad">Sänkt SID → hyperkloremisk metabol acidos</li>`
+    :SID>44
+    ?`<li class="warn">Förhöjd SID → metabol alkalos</li>`
+    :`<li class="good">SID inom normalintervall</li>`;
+
+  html+= lac>2
+    ?`<li class="bad">Förhöjt laktat → laktacidos</li>`
+    :`<li class="good">Laktat utan klinisk betydelse</li>`;
+
+  html+= albEq===null
+    ?`<li class="warn">Albumin saknas → kan ej bedöma svag syra-effekt</li>`
+    :alb<35
+    ?`<li class="warn">Hypoalbuminemi → alkalotisk effekt</li>`
+    :`<li class="good">Albumin utan större effekt</li>`;
+
+  html+= SIG>9
+    ?`<li class="bad">Förhöjt SIG → oidentifierade syror</li>`
+    :`<li class="good">SIG utan betydelse</li>`;
+
+  html+=`</ul><hr><b>Sammanfattning:</b> `;
+
+  html+= SIG>9||lac>2||SID<38
+    ?`Metabol acidos dominerar.`
+    :SID>44
+    ?`Metabol alkalos dominerar.`
+    :`Ingen tydlig metabol rubbning.`;
+
+  document.getElementById('abResult').innerHTML=html;
+}
+</script>
+
+</body>
+</html>
